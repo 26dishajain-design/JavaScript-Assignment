@@ -1,0 +1,10 @@
+let courses = ["MERN Stack Development", "Web Development", "Database Management", "Cloud Computing"];
+let lines = [`Number of courses: ${courses.length}`];
+courses.push("Data Structures");
+lines.push(`Updated courses: ${courses.join(', ')}`, `MERN present: ${courses.includes("MERN Stack Development")}`);
+let product = {name:"Wireless Mouse", price:800, category:"Computer Accessories", stock:25};
+lines.push(`Product: ${product.name}, Price: ${product.price}`);
+product.price = 750; product.brand = "Logitech";
+lines.push(JSON.stringify(product, null, 2));
+document.querySelector('#results').textContent = lines.join('\n');
+document.querySelector('#calculate').onclick = () => { const qty = Number(document.querySelector('#qty').value); document.querySelector('#total').textContent = Number.isInteger(qty) && qty > 0 ? `Total: ₹${qty * 800}` : 'Enter a valid quantity.'; };
